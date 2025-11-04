@@ -1,4 +1,7 @@
 
+using E_Commerce.Presistence.Context;
+using Microsoft.EntityFrameworkCore;
+
 namespace E_Commerce.web
 {
     public class Program
@@ -10,6 +13,10 @@ namespace E_Commerce.web
             // Add services to the container.
 
             builder.Services.AddControllers();
+            builder.Services.AddDbContext<StoreDbContext>(option =>
+            {
+                option.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
